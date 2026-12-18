@@ -1,24 +1,27 @@
-﻿namespace WorldExplorer
+﻿using WorldExplorer.Services;
+
+namespace WorldExplorer;
+
+public partial class MainPage : ContentPage
 {
-    public partial class MainPage : ContentPage
+    public MainPage()
     {
-        int count = 0;
+        InitializeComponent();
+    }
 
-        public MainPage()
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+        try
         {
-            InitializeComponent();
+            StatusLabel.Text = "Loading...";
+            var countries = await CountryService.GetCountriesAsync();
+            CountryList.ItemsSource = countries.OrderBy(c => c.DisplayName).ToList();
+            StatusLabel.Text = $"{countries.Count} countries";
         }
-
-        private void OnCounterClicked(object? sender, EventArgs e)
+        catch (Exception)
         {
-            count++;
-
-            if (count == 1)
-                CounterBtn.Text = $"Clicked {count} time";
-            else
-                CounterBtn.Text = $"Clicked {count} times";
-
-            SemanticScreenReader.Announce(CounterBtn.Text);
+            StatusLabel.Text = "Could not load countries. Check your internet and reopen this page.";
         }
     }
 }
