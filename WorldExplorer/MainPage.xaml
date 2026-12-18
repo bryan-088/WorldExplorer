@@ -5,10 +5,12 @@
              x:Class="WorldExplorer.MainPage"
              Title="Countries">
 
-    <Grid RowDefinitions="Auto,*" Padding="12" RowSpacing="8">
-        <Label x:Name="StatusLabel" />
+    <Grid RowDefinitions="Auto,Auto,*" Padding="12" RowSpacing="8">
+        <SearchBar x:Name="Search" Placeholder="Search by name"
+                   TextChanged="OnFilterChanged" />
+        <Label x:Name="StatusLabel" Grid.Row="1" />
 
-        <CollectionView x:Name="CountryList" Grid.Row="1">
+        <CollectionView x:Name="CountryList" Grid.Row="2">
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:Country">
                     <Grid ColumnDefinitions="70,*" ColumnSpacing="12" Padding="6">
