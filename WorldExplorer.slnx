@@ -1,3 +1,6 @@
 <Solution>
-  <Project Path="WorldExplorer/WorldExplorer.csproj" />
+  <Folder Name="/Solution Items/" />
+  <Project Path="WorldExplorer/WorldExplorer.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
 </Solution>

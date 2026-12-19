@@ -40,6 +40,15 @@ public partial class MainPage : ContentPage
 
     void OnFilterChanged(object? sender, EventArgs e) => ShowCountries();
 
+    async void OnCountrySelected(object? sender, SelectionChangedEventArgs e)
+    {
+        if (e.CurrentSelection.FirstOrDefault() is not Country country)
+            return;
+
+        CountryList.SelectedItem = null; // so it can be tapped again
+        await Navigation.PushAsync(new DetailPage(country));
+    }
+
     void ShowCountries()
     {
         string text = Search.Text?.Trim() ?? "";

@@ -16,7 +16,8 @@
         </Grid>
         <Label x:Name="StatusLabel" Grid.Row="2" />
 
-        <CollectionView x:Name="CountryList" Grid.Row="3">
+        <CollectionView x:Name="CountryList" Grid.Row="3"
+                        SelectionMode="Single" SelectionChanged="OnCountrySelected">
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:Country">
                     <Grid ColumnDefinitions="70,*" ColumnSpacing="12" Padding="6">
