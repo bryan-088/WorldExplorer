@@ -5,12 +5,18 @@
              x:Class="WorldExplorer.MainPage"
              Title="Countries">
 
-    <Grid RowDefinitions="Auto,Auto,*" Padding="12" RowSpacing="8">
+    <Grid RowDefinitions="Auto,Auto,Auto,*" Padding="12" RowSpacing="8">
         <SearchBar x:Name="Search" Placeholder="Search by name"
                    TextChanged="OnFilterChanged" />
-        <Label x:Name="StatusLabel" Grid.Row="1" />
+        <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="8">
+            <Picker x:Name="RegionPicker" Title="Region"
+                    SelectedIndexChanged="OnFilterChanged" />
+            <Picker x:Name="SortPicker" Grid.Column="1" Title="Sort by"
+                    SelectedIndexChanged="OnFilterChanged" />
+        </Grid>
+        <Label x:Name="StatusLabel" Grid.Row="2" />
 
-        <CollectionView x:Name="CountryList" Grid.Row="2">
+        <CollectionView x:Name="CountryList" Grid.Row="3">
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:Country">
                     <Grid ColumnDefinitions="70,*" ColumnSpacing="12" Padding="6">

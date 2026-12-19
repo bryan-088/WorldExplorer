@@ -10,6 +10,17 @@ public partial class MainPage : ContentPage
     public MainPage()
     {
         InitializeComponent();
+
+        RegionPicker.ItemsSource = new List<string>
+            { "All", "Africa", "Americas", "Antarctic", "Asia", "Europe", "Oceania" };
+        SortPicker.ItemsSource = new List<string> { "Name", "Population", "Area" };
+
+        // Restore the last used filters. Read both first, because
+        // changing a picker saves the current values
+        string savedRegion = Preferences.Get("region", "All");
+        string savedSort = Preferences.Get("sort", "Name");
+        RegionPicker.SelectedItem = savedRegion;
+        SortPicker.SelectedItem = savedSort;
     }
 
     protected override async void OnAppearing()
@@ -33,10 +44,24 @@ public partial class MainPage : ContentPage
     {
         string text = Search.Text?.Trim() ?? "";
 
-        var results = allCountries
+        string region = RegionPicker.SelectedItem as string ?? "All";
+        string sort = SortPicker.SelectedItem as string ?? "Name";
+        Preferences.Set("region", region);
+        Preferences.Set("sort", sort);
+
+        var query = allCountries
             .Where(c => c.DisplayName.Contains(text, StringComparison.OrdinalIgnoreCase))
-            .OrderBy(c => c.DisplayName)
-            .ToList();
+            .Where(c => region == "All" || c.Region == region);
+
+        // Population and area show the biggest first
+        query = sort switch
+        {
+            "Population" => query.OrderByDescending(c => c.Population),
+            "Area" => query.OrderByDescending(c => c.Area),
+            _ => query.OrderBy(c => c.DisplayName)
+        };
+
+        var results = query.ToList();
 
         CountryList.ItemsSource = results;
         StatusLabel.Text = $"{results.Count} countries";
