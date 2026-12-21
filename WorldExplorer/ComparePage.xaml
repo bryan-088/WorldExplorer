@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WorldExplorer.ComparePage"
+             Title="Compare">
+    <ScrollView>
+        <Grid Padding="16" ColumnSpacing="12" RowSpacing="12"
+              ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto">
+            <Picker x:Name="FirstPicker" Title="First country"
+                    SelectedIndexChanged="OnSelectionChanged" />
+            <Picker x:Name="SecondPicker" Grid.Column="1" Title="Second country"
+                    SelectedIndexChanged="OnSelectionChanged" />
+
+            <Image x:Name="FirstFlag" Grid.Row="1" HeightRequest="80" />
+            <Image x:Name="SecondFlag" Grid.Row="1" Grid.Column="1" HeightRequest="80" />
+
+            <Label x:Name="FirstLabel" Grid.Row="2" />
+            <Label x:Name="SecondLabel" Grid.Row="2" Grid.Column="1" />
+        </Grid>
+    </ScrollView>
+</ContentPage>

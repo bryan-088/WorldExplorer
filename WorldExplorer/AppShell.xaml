@@ -7,5 +7,6 @@
     <TabBar>
         <ShellContent Title="Countries" Route="MainPage" ContentTemplate="{DataTemplate local:MainPage}" />
         <ShellContent Title="Favourites" Route="FavouritesPage" ContentTemplate="{DataTemplate local:FavouritesPage}" />
+        <ShellContent Title="Compare" Route="ComparePage" ContentTemplate="{DataTemplate local:ComparePage}" />
     </TabBar>
 </Shell>
