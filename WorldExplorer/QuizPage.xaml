@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WorldExplorer.QuizPage"
+             Title="Quiz">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+            <Label x:Name="ScoreLabel" />
+            <Label x:Name="QuestionLabel" FontSize="20" Text="Test your geography!" />
+            <Image x:Name="FlagImage" HeightRequest="120" IsVisible="False" />
+            <VerticalStackLayout x:Name="ChoicesLayout" Spacing="8" />
+            <Label x:Name="FeedbackLabel" FontSize="16" />
+            <Button x:Name="NextButton" Text="Start quiz" Clicked="OnNextClicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
