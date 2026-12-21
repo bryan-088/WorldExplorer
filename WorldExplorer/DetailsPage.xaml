@@ -6,6 +6,7 @@
         <VerticalStackLayout Padding="20" Spacing="10">
             <Image x:Name="FlagImage" HeightRequest="120" />
             <Label x:Name="NameLabel" FontSize="26" FontAttributes="Bold" />
+            <Button x:Name="FavouriteButton" Clicked="OnFavouriteClicked" />
             <Label x:Name="InfoLabel" FontSize="16" LineHeight="1.5" />
         </VerticalStackLayout>
     </ScrollView>

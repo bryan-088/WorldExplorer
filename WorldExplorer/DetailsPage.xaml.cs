@@ -19,6 +19,7 @@ public partial class DetailPage : ContentPage
     protected override async void OnAppearing()
     {
         base.OnAppearing();
+        UpdateButton();
         var all = await CountryService.GetCountriesAsync();
 
         // Borders are stored as 3 letter codes, so look up each name
@@ -40,5 +41,17 @@ public partial class DetailPage : ContentPage
             $"Currencies: {country.CurrenciesText}\n" +
             $"Coordinates: {location}\n" +
             $"Borders: {(neighbours.Count > 0 ? string.Join(", ", neighbours) : "None")}";
+    }
+
+    void OnFavouriteClicked(object? sender, EventArgs e)
+    {
+        FavouritesService.Toggle(country.DisplayName);
+        UpdateButton();
+    }
+
+    void UpdateButton()
+    {
+        FavouriteButton.Text = FavouritesService.IsFavourite(country.DisplayName)
+            ? "★ Remove favourite" : "☆ Add to favourites";
     }
 }
