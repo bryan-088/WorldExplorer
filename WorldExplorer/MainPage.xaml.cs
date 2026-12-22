@@ -15,12 +15,12 @@ public partial class MainPage : ContentPage
             { "All", "Africa", "Americas", "Antarctic", "Asia", "Europe", "Oceania" };
         SortPicker.ItemsSource = new List<string> { "Name", "Population", "Area" };
 
-        // Restore the last used filters. Read both first, because
-        // changing a picker saves the current values
-        string savedRegion = Preferences.Get("region", "All");
-        string savedSort = Preferences.Get("sort", "Name");
-        RegionPicker.SelectedItem = savedRegion;
-        SortPicker.SelectedItem = savedSort;
+        // Restore the last used filters, if the user wants that
+        bool remember = AppSettings.RememberFilters;
+        string region = remember ? Preferences.Get("region", "All") : "All";
+        string sort = remember ? Preferences.Get("sort", "Name") : "Name";
+        RegionPicker.SelectedItem = region;
+        SortPicker.SelectedItem = sort;
     }
 
     protected override async void OnAppearing()

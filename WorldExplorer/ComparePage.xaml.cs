@@ -47,7 +47,7 @@ public partial class ComparePage : ContentPage
 
         flag.Source = country.FlagUrl;
         string population = country.Population > 0 ? $"{country.Population:N0}" : "Not available";
-        string area = country.Area > 0 ? $"{country.Area:N0} km²" : "Not available";
+        string area = AppSettings.FormatArea(country.Area);
 
         label.Text =
             $"Capital:\n{country.CapitalText}\n\n" +

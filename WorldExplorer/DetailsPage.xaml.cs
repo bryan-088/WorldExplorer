@@ -28,7 +28,7 @@ public partial class DetailPage : ContentPage
             .ToList();
 
         string population = country.Population > 0 ? $"{country.Population:N0}" : "Not available";
-        string area = country.Area > 0 ? $"{country.Area:N0} km²" : "Not available";
+        string area = AppSettings.FormatArea(country.Area);
         string location = country.Latlng.Count == 2
             ? $"{country.Latlng[0]}, {country.Latlng[1]}" : "Not available";
 

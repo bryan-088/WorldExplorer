@@ -9,5 +9,6 @@
         <ShellContent Title="Favourites" Route="FavouritesPage" ContentTemplate="{DataTemplate local:FavouritesPage}" />
         <ShellContent Title="Compare" Route="ComparePage" ContentTemplate="{DataTemplate local:ComparePage}" />
         <ShellContent Title="Quiz" Route="QuizPage" ContentTemplate="{DataTemplate local:QuizPage}" />
+        <ShellContent Title="Settings" Route="SettingsPage" ContentTemplate="{DataTemplate local:SettingsPage}" />
     </TabBar>
 </Shell>

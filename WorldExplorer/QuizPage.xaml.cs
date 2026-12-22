@@ -9,12 +9,18 @@ public partial class QuizPage : ContentPage
     Question question = new();
     int number;
     int score;
-    int total = 10;
-    int choiceCount = 4;
+    int total;
+    int choiceCount;
 
     public QuizPage()
     {
         InitializeComponent();
+    }
+
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+        ShowStats();
     }
 
     async void OnNextClicked(object? sender, EventArgs e)
@@ -25,7 +31,15 @@ public partial class QuizPage : ContentPage
             try
             {
                 var all = await CountryService.GetCountriesAsync();
-                pool = all.Where(c => c.Sovereign).ToList();
+                string difficulty = AppSettings.Difficulty;
+                total = AppSettings.QuestionCount;
+                choiceCount = difficulty == "Easy" ? 3 : 4;
+                pool = difficulty switch
+                {
+                    "Easy" => all.Where(c => c.Sovereign && c.Population > 5_000_000).ToList(),
+                    "Hard" => all,
+                    _ => all.Where(c => c.Sovereign).ToList()
+                };
             }
             catch (Exception)
             {
@@ -92,5 +106,27 @@ public partial class QuizPage : ContentPage
     {
         FeedbackLabel.Text += $"\nFinished! You scored {score} out of {total}.";
         NextButton.Text = "Play again";
+
+        ResultsService.Add(new QuizResult { Date = DateTime.Now, Score = score, Total = total });
+        ShowStats();
+    }
+
+    void ShowStats()
+    {
+        var results = ResultsService.Load();
+        if (results.Count == 0)
+        {
+            StatsLabel.Text = "No games played yet.";
+            return;
+        }
+
+        var recent = results.OrderByDescending(r => r.Date).Take(5)
+            .Select(r => $"{r.Date:dd MMM HH:mm}   {r.Score}/{r.Total}");
+
+        StatsLabel.Text =
+            $"Games played: {results.Count}\n" +
+            $"Best score: {results.Max(r => r.Percent):F0}%\n" +
+            $"Average score: {results.Average(r => r.Percent):F0}%\n\n" +
+            "Recent results:\n" + string.Join("\n", recent);
     }
 }

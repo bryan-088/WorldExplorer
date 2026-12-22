@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WorldExplorer.SettingsPage"
+             Title="Settings">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+            <Label Text="Dark theme" />
+            <Switch x:Name="DarkSwitch" HorizontalOptions="Start" Toggled="OnSettingChanged" />
+
+            <Label Text="Show area in square miles" />
+            <Switch x:Name="MilesSwitch" HorizontalOptions="Start" Toggled="OnSettingChanged" />
+
+            <Label Text="Remember my filters (applies on next start)" />
+            <Switch x:Name="RememberSwitch" HorizontalOptions="Start" Toggled="OnSettingChanged" />
+
+            <Label Text="Questions per quiz" />
+            <Picker x:Name="CountPicker" SelectedIndexChanged="OnSettingChanged" />
+
+            <Label Text="Quiz difficulty (applies to the next game)" />
+            <Picker x:Name="DifficultyPicker" SelectedIndexChanged="OnSettingChanged" />
+
+            <Button Text="Download latest country data" Clicked="OnRefreshClicked" />
+            <Label x:Name="StatusLabel" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
